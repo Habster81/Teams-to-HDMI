@@ -1,0 +1,157 @@
+Teams-to-HDMIOutput-Tool - release notes
+Format: "## <version> (<date>)", then [de] and [en] sections. build.cmd copies the section of the
+current version into releases\<version>\RELEASE_NOTES.txt and latest.json.
+
+## 0.5.0 (2026-12-21)
+[de]
+- NDI auf seinen Zweck reduziert: pro HDMI-Ausgang ein optionaler Eingang «Active Speaker (NDI)».
+  Teams bietet den Active Speaker nicht als Hardware-Ausgang an, nur über NDI. Ankreuzen genügt:
+  «Automatisch» nimmt den Active Speaker von Teams auf diesem Computer (bei mehreren Computern
+  wählbar). Verzögerung 0–500 ms, Empfang nur bei Bedarf. Die Liste mit bis zu 4 NDI-Quellen aus
+  0.4.0 entfällt; eine dort eingerichtete erste Quelle wird übernommen.
+- Fehlt die NDI Runtime, verlinkt das Tool die NDI Runtime und die kostenlosen NDI Tools (enthalten
+  die Runtime).
+- REST API: GET/POST /api/outputs/{id}/activespeaker, /api/outputs/{id}/program/activespeaker.
+  Companion-Modul 0.5.0 mit «Program: Active Speaker (NDI)», Rückmeldung und Variable.
+- Handbuch: Voraussetzungen ergänzt (NDI Runtime / NDI Tools, Bitfocus Companion), Bild der
+  Geräteliste bei mehreren HDMI-Ausgängen richtig beschriftet.
+[en]
+- NDI reduced to its purpose: one optional input "Active Speaker (NDI)" per HDMI output. Teams does
+  not offer the active speaker as a hardware output, only over NDI. Ticking it is enough:
+  "Automatic" takes the Teams active speaker of this computer (selectable with several computers).
+  Delay 0–500 ms, received only when needed. The list of up to 4 NDI sources of 0.4.0 is gone; a
+  first source set up there is taken over.
+- Without the NDI Runtime the tool links the NDI Runtime and the free NDI Tools (they include the
+  runtime).
+- REST API: GET/POST /api/outputs/{id}/activespeaker, /api/outputs/{id}/program/activespeaker.
+  Companion module 0.5.0 with "Program: Active Speaker (NDI)", feedback and variable.
+- Manual: requirements extended (NDI Runtime / NDI Tools, Bitfocus Companion), picture of the device
+  list with several HDMI outputs captioned correctly.
+## 0.4.0 (2026-12-21)
+[de]
+- NDI-Quellen als Mischer-Eingänge: bis zu 4 pro HDMI-Ausgang, zusätzlich zu den Teams-Eingängen
+  (zählen nicht zu den 10). So lässt sich der «Active Speaker», die Bildschirmfreigabe oder eine
+  einzelne Person von Teams über NDI auf den HDMI-Ausgang schalten und überblenden.
+- Quellenliste aus dem Netzwerk (Teams-Quellen zuerst) oder Name von Hand, Bildverzögerung
+  0–500 ms pro NDI-Eingang. Empfangen wird nur, solange die Quelle gezeigt, überblendet oder als
+  Ton verwendet wird (Ressourcen). Hochkant-Bilder über NDI kommen ganz, mit schwarzen Rändern.
+- «Ton von» kann auch ein NDI-Eingang sein (z. B. der Ton des Active Speakers).
+- Braucht die kostenlose NDI Runtime; fehlt sie, zeigt das Tool einen Hinweis mit Download-Link,
+  alles andere läuft normal.
+- REST API: GET /api/ndi/sources, POST/DELETE /api/outputs/{id}/ndi/{n}; /api/state zeigt den Typ
+  der Eingänge. Companion-Modul 0.4.0 mit NDI-Eingängen und Aktion «Set NDI source».
+[en]
+- NDI sources as mixer inputs: up to 4 per HDMI output, in addition to the Teams inputs (they do
+  not count toward the 10). The Teams "active speaker", the screen sharing or a single person can
+  thus be switched and crossfaded to the HDMI output over NDI.
+- Source list from the network (Teams sources first) or a typed name, picture delay 0–500 ms per
+  NDI input. A source is only received while it is shown, crossfaded or used for the sound
+  (resources). Portrait pictures over NDI are shown in full, with black sides.
+- "Sound from" can also be an NDI input (e.g. the sound of the active speaker).
+- Needs the free NDI Runtime; without it the tool shows a note with the download link, everything
+  else keeps working.
+- REST API: GET /api/ndi/sources, POST/DELETE /api/outputs/{id}/ndi/{n}; /api/state shows the type
+  of the inputs. Companion module 0.4.0 with NDI inputs and action "Set NDI source".
+## 0.3.0 (2026-12-21)
+[de]
+- Ton im Mischer: Teams schickt auf jeden Hardware-Ausgang denselben Meeting-Ton (auch mit
+  isoliertem Ton pro Stream, der nur für NDI gilt). Jeder HDMI-Ausgang spielt darum den Ton von
+  einem festen Eingang; Bildwechsel und Überblendungen lassen den Ton unberührt (kein Echo mehr
+  durch zeitversetzte Kopien).
+- Neue Einstellung «Ton von»: Automatisch (erster Eingang mit Ton) oder ein bestimmter Eingang.
+  Liefert er keinen Ton mehr, übernimmt nach 0,5 s der nächste Eingang mit Ton (kurz aus- und
+  eingeblendet); zurück, sobald der gewählte wieder 2 s liefert. Status «Ton: Input k (Ersatz)».
+- Gespielt werden die Kanäle 1 und 2 als Stereo; nur der Ton eines Eingangs wird gelesen.
+- REST API: POST /api/outputs/{id}/audio mit {"source": "auto"} oder {"source": 2}; /api/state
+  zeigt Einstellung, aktuelle Quelle und Ersatz. Companion-Modul 0.3.0 mit Aktion «Set audio
+  source» und Variablen für die Tonquelle.
+[en]
+- Sound in the mixer: Teams sends the same meeting sound to every hardware output (also with
+  isolated audio per stream, which only applies to NDI). Each HDMI output therefore plays the sound
+  of one fixed input; picture switches and crossfades leave the sound untouched (no more echo from
+  time-shifted copies).
+- New setting "Sound from": automatic (first input with sound) or a particular input. If it stops
+  delivering sound, the next input with sound takes over after 0.5 s (short fade out and in); back
+  as soon as the chosen one delivers again for 2 s. Status "Sound: Input k (fallback)".
+- Channels 1 and 2 are played as stereo; only the sound of one input is read.
+- REST API: POST /api/outputs/{id}/audio with {"source": "auto"} or {"source": 2}; /api/state
+  shows setting, current source and fallback. Companion module 0.3.0 with action "Set audio
+  source" and variables for the sound source.
+## 0.2.0 (2026-12-21)
+[de]
+- Ausgaben erscheinen erst nach "Ausgabe starten" (pro Ausgang oder "Alle starten"). Esc pausiert
+  alle laufenden Ausgaben und holt das Programm in den Vordergrund (auch bei nur einem Monitor).
+  Auch im Tray-Menü.
+- Mischer: Jeder HDMI-Ausgang kann sich Teams als mehrere Hardware-Ausgänge anbieten (zusammen
+  höchstens 10). Im Programm wie an einem Videomischer zwischen den Teams-Eingängen umschalten,
+  mit Schnitt oder Mix (Überblendung); der Ton folgt dem Bild. Presets für die ganze Belegung.
+- Fernsteuerung über eine REST API (HTTP/JSON, Port 8765, optional mit Token und Netzwerkzugriff)
+  und ein Modul für Bitfocus Companion (Download auf der Webseite, mit Anleitung).
+- Bildumwandlung auf der Grafikkarte (Shader) mit automatischer Lastverteilung GPU/CPU und
+  erhöhter Priorität unter Last; in den Einstellungen wählbar. Pausierte Ausgaben brauchen keine
+  Rechenzeit, das Bild ohne Signal wird nur bei Änderungen neu gezeichnet.
+- Ressourcen-Anzeige im Fenster: Prozessor, Arbeitsspeicher, Grafikkarte und Grafikspeicher des
+  Tools, der Teams-Prozesse mit virtuellen Geräten und des ganzen Computers (grün/orange/rot);
+  gemessen nur bei offenem Fenster, Kurzfassung im Tooltip des Tray-Symbols.
+- Sparsamer: Speicher für Bild und Ton wird erst bei Bedarf und nur in der nötigen Grösse belegt
+  (unbenutzter Eingang 64 KB statt rund 30 MB), keine Speicher-Allokationen pro Bild im virtuellen
+  Gerät, Bildtakt über eine Waitable Swapchain, Status-Anzeigen nur bei Änderungen.
+- Neue Skalierung «Auf Höhe einpassen» (nie oben/unten abgeschnitten). Bilder mit schwarzen
+  Seiten im Hochformat werden nie bildfüllend gezeigt. Hinweis: Teams schneidet ein hochkant
+  gehaltenes Smartphone-Video selbst auf 16:9 zu, bevor es an einen Hardware-Ausgang geht –
+  Smartphone quer halten (siehe Handbuch).
+- Diagnose: «Aktuelle Bilder speichern» legt das Bild von Teams als PNG mit Bildbereich in den
+  Log-Ordner (auch per REST); das Diagnose-Log zeigt pro Ausgang Bildformat, Tonformat und
+  Tonpegel pro Kanal.
+- Registriert sich Blackmagic Desktop Video neu (z. B. nach einem Update), lässt sich das virtuelle
+  Gerät mit einem Klick wieder aktivieren.
+[en]
+- Outputs only appear after "Start output" (per output or "Start all"). Esc pauses all running
+  outputs and brings the program to the front (also with only one monitor). Also in the tray menu.
+- Mixer: every HDMI output can offer itself to Teams as several hardware outputs (at most 10 in
+  total). Switch between the Teams inputs in the program like on a video mixer, with cut or mix
+  (crossfade); the sound follows the picture. Presets for the whole routing.
+- Remote control through a REST API (HTTP/JSON, port 8765, optional token and network access) and
+  a module for Bitfocus Companion (download on the web page, with instructions).
+- Picture conversion on the graphics card (shader) with automatic GPU/CPU load balancing and
+  raised priority under load; selectable in the settings. Paused outputs use no processing time,
+  the picture without signal is only redrawn when it changes.
+- Resource display in the window: processor, memory, graphics card and video memory of the tool,
+  of the Teams processes with virtual devices and of the whole computer (green/orange/red);
+  measured only while the window is open, short version in the tooltip of the tray icon.
+- More frugal: memory for picture and sound is only taken when needed and only as large as
+  needed (unused input 64 KB instead of about 30 MB), no memory allocations per frame in the
+  virtual device, frame pacing with a waitable swap chain, status displays only on changes.
+- New scaling "Fit to height" (never cropped at the top/bottom). Portrait pictures with black
+  sides are never shown full screen. Note: Teams itself crops a smartphone video held upright to
+  16:9 before sending it to a hardware output – hold the smartphone horizontally (see manual).
+- Diagnostics: "Save current pictures" stores the picture from Teams as PNG with the picture area
+  in the log folder (also via REST); the diagnostic log shows video format, audio format and audio
+  level per channel of each output.
+- If Blackmagic Desktop Video registers itself again, the virtual device can be reactivated with
+  one click.
+## 0.1.0 (2026-12-18)
+[de]
+- Erste Version. Stellt bis zu acht HDMI-Ausgänge des PCs in Microsoft Teams als Video-Hardware-
+  Ausgänge bereit ("Video an Hardware senden"), ohne NDI und ohne Konverter.
+- Virtuelles Ausgabegerät nach der DeckLink-Schnittstelle, Bild randlos im Vollbild auf dem
+  gewählten Monitor (Direct3D 11, V-Sync), Ton auf einem wählbaren Audiogerät (z. B. HDMI-Ton).
+- Formate 720p, 1080i und 1080p mit 23.98 bis 60 Bildern/s; Auswahl 50-Hz- oder 60-Hz-Familie.
+- Skalierung (Einpassen, Füllen, Strecken), Bild ohne Signal (Schwarz, Testbild, Desktop),
+  Identifizieren-Knopf, Diagnose-Log.
+- Läuft parallel zu Blackmagic Desktop Video: echte Blackmagic-Geräte bleiben in Teams verfügbar,
+  die HDMI-Ausgänge kommen dazu.
+- Einstellungen: Sprache Deutsch/Englisch, Autostart, im Tray weiterlaufen, Update-Prüfung,
+  Versionsarchiv.
+[en]
+- First version. Offers up to eight HDMI outputs of the PC to Microsoft Teams as video hardware
+  outputs ("Send video to hardware"), without NDI and without converters.
+- Virtual output device following the DeckLink interface, picture borderless full screen on the
+  chosen monitor (Direct3D 11, v-sync), sound on a selectable audio device (e.g. HDMI audio).
+- Formats 720p, 1080i and 1080p at 23.98 to 60 frames/s; choice of 50 Hz or 60 Hz family.
+- Scaling (fit, fill, stretch), picture without signal (black, test pattern, desktop),
+  identify button, diagnostic log.
+- Works alongside Blackmagic Desktop Video: real Blackmagic devices stay available in Teams, the
+  HDMI outputs are added to them.
+- Settings: language German/English, run on startup, keep running in the tray, update check,
+  version archive.

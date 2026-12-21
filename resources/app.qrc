@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="/icons">
+    <file alias="app.png">teams-hdmi-output.png</file>
+  </qresource>
+</RCC>

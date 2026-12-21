@@ -1,0 +1,27 @@
+{
+	"name": "companion-module-teams-hdmi-output",
+	"version": "0.5.0",
+	"description": "Bitfocus Companion module for Teams-to-HDMIOutput-Tool: switch the Teams inputs of each HDMI output, start/pause outputs, recall presets.",
+	"main": "src/main.js",
+	"type": "commonjs",
+	"scripts": {
+		"package": "companion-module-build",
+		"check": "node --check src/main.js && node --check src/actions.js && node --check src/feedbacks.js && node --check src/presets.js && node --check src/variables.js"
+	},
+	"license": "MIT",
+	"engines": {
+		"node": ">=22"
+	},
+	"dependencies": {
+		"@companion-module/base": "~1.11.0"
+	},
+	"devDependencies": {
+		"@companion-module/tools": "~2.3.0"
+	},
+	"prettier": {
+		"useTabs": true,
+		"singleQuote": true,
+		"semi": false,
+		"printWidth": 120
+	}
+}

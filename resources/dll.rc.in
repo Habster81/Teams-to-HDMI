@@ -1,0 +1,27 @@
+#include <winver.h>
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+PRODUCTVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Reto Haberthuer"
+      VALUE "FileDescription", "Teams-to-HDMIOutput-Tool virtual video output device"
+      VALUE "FileVersion", "@PROJECT_VERSION@"
+      VALUE "InternalName", "TeamsHdmiOutputDevice"
+      VALUE "LegalCopyright", "Copyright (c) 2026 Reto Haberthuer, freeware"
+      VALUE "OriginalFilename", "TeamsHdmiOutputDevice.dll"
+      VALUE "ProductName", "Teams-to-HDMIOutput-Tool"
+      VALUE "ProductVersion", "@PROJECT_VERSION@"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0409, 1200
+  END
+END

@@ -1,0 +1,41 @@
+Software License Agreement
+
+Copyright (c) 2026 Reto Haberthür
+
+
+1. Permission to Use and Distribute
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to use and redistribute the Software, subject to the following conditions:
+
+  * The Software may be used free of charge for personal, educational, and professional purposes, including use within commercial organizations.
+  * The Software may be redistributed free of charge, provided that it remains complete, unmodified, and includes the original copyright notice and this license agreement.
+  * The Software may not be sold, licensed for a fee, or otherwise distributed for monetary compensation without prior written permission from the copyright holder.
+  * The Software may not be modified, altered, reverse-engineered, or used to create derivative versions without prior written permission from the copyright holder, except where such restrictions are prohibited by applicable law.
+  * The Software may not be republished, rebranded, or distributed under a different name or authorship without prior written permission from the copyright holder.
+  * All rights not expressly granted under this license are reserved by the copyright holder.
+
+
+2. Testing and Disclaimer
+
+The Software has been developed and tested with reasonable care and to the best of the author's knowledge and ability. However, despite these efforts, errors, defects, or unexpected behavior may occur.
+
+The Software is provided "AS IS", without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, and noninfringement.
+
+Use of the Software is entirely at the user's own risk.
+
+
+3. Limitation of Liability
+
+To the maximum extent permitted by applicable law, the author and copyright holder shall not be liable for any direct, indirect, incidental, special, or consequential damages, including but not limited to data loss, system failures, business interruption, or financial losses arising from the installation, use, or inability to use the Software.
+
+Nothing in this agreement excludes or limits liability where such exclusion or limitation is prohibited by applicable law.
+
+
+4. Acceptance
+
+By installing, copying, or using the Software, the user agrees to the terms and conditions of this license agreement.
+
+
+5. Third-Party Components
+
+The Software uses third-party components that are licensed under their own terms, in particular the Qt framework (GNU Lesser General Public License v3, dynamically linked) and interface definitions of the Blackmagic DeckLink SDK (Blackmagic Design licence, see THIRD_PARTY_NOTICES.txt). The Software contains no other code of Blackmagic Design. Nothing in this agreement restricts the rights granted by those licenses. In particular, users may replace the Qt libraries with modified versions and reverse-engineer the Software as far as necessary for debugging such modifications, as permitted by the LGPL. Details are listed in THIRD_PARTY_NOTICES.txt.

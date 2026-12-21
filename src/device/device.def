@@ -1,0 +1,6 @@
+LIBRARY TeamsHdmiOutputDevice
+EXPORTS
+    DllGetClassObject PRIVATE
+    DllCanUnloadNow PRIVATE
+    DllRegisterServer PRIVATE
+    DllUnregisterServer PRIVATE
