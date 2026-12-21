@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://habster.ch/Teams-to-HDMIOutput-Tool"><b>Download · Manual · Version archive</b></a>
+  <a href="https://www.habster.ch/ms-teams-to-hdmi-software-tool/"><b>Article on my Homepage</b></a>
 </p>
 
 ---
@@ -136,7 +136,7 @@ Vizrt or Bitfocus.
 ## Support
 
 If the tool is useful to you, you can support its development – see the
-[project page](https://habster.ch/Teams-to-HDMIOutput-Tool).
+[project page](https://www.habster.ch/ms-teams-to-hdmi-software-tool/).
 
 ---
 
